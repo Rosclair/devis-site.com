@@ -1,0 +1,31 @@
+# =============================================================================
+# api/.htaccess — Protection du dossier API PHP
+# =============================================================================
+
+# ── Désactivation du listing ───────────────────────────────────────────────────
+Options -Indexes
+
+# ── Fichiers sensibles : accès web interdit ────────────────────────────────────
+# .env et .env.example ne doivent JAMAIS être lisibles via HTTP.
+<FilesMatch "^\.env(\.example)?$">
+    Require all denied
+</FilesMatch>
+
+# Helpers et fichiers de config inclus par require_once — pas d'accès direct.
+# _cors.php, config.php, tarifs.php ne répondent pas à des requêtes HTTP seules.
+<FilesMatch "^(_.*|config|tarifs)\.php$">
+    Require all denied
+</FilesMatch>
+
+# ── Désactivation de l'affichage des erreurs PHP en production ────────────────
+# (Peut nécessiter AllowOverride All sur l'hébergeur — vérifiez le panel.)
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+    php_value error_reporting 0
+</IfModule>
+
+# Variante pour PHP-FPM (hébergement mutualisé récent)
+<IfModule mod_fcgid.c>
+    FcgidInitialEnv PHP_VALUE "display_errors=0"
+</IfModule>

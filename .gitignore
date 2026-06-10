@@ -1,0 +1,15 @@
+# Credentials - ne jamais commiter
+api/.env
+
+# Dépendances frontend
+frontend/node_modules/
+frontend/dist/
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

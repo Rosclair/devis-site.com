@@ -1,0 +1,1209 @@
+/* Fonts - DM Serif Display (titres) + Inter (corps) */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap');
+
+/* =============================================================================
+   Design tokens - "premium accessible", accent vert profond camerounais §3
+   ============================================================================= */
+:root {
+  /* Couleur unique d'accent */
+  --accent:        #1F6B45;
+  --accent-hover:  #174f34;
+  --accent-light:  #E8F5EE;
+  --accent-muted:  #A8D5BC;
+
+  /* Fonds et surfaces */
+  --bg:            #FAFAF8;
+  --surface:       #FFFFFF;
+  --surface-soft:  #F4F4F2;
+
+  /* Texte */
+  --text-primary:  #1A1A1A;
+  --text-secondary:#6B7280;
+  --text-disabled: #9CA3AF;
+
+  /* Bordures */
+  --border:        #E5E7EB;
+  --border-focus:  #1F6B45;
+
+  /* États */
+  --error:         #DC2626;
+  --error-light:   #FEF2F2;
+  --amber:         #D97706; /* checkmarks "toujours inclus" */
+
+  /* Typographie */
+  --font-display:  'DM Serif Display', Georgia, serif;
+  --font-body:     'Inter', system-ui, -apple-system, sans-serif;
+
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.375rem;
+  --text-2xl:  1.75rem;
+  --text-3xl:  2.25rem;
+
+  /* Espacements */
+  --s1:  4px;  --s2:  8px;  --s3:  12px;  --s4:  16px;
+  --s5:  20px; --s6:  24px; --s8:  32px;  --s10: 40px;
+  --s12: 48px; --s16: 64px;
+
+  /* Géométrie */
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   20px;
+  --radius-full: 9999px;
+  --form-width:  560px;
+
+  /* Effets */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+  --ease:      0.2s ease;
+}
+
+/* =============================================================================
+   Reset & base
+   ============================================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background: var(--bg);
+  line-height: 1.6;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+/* Icônes Lucide : inline dans le flux, jamais block comme les SVG illustration */
+svg.lucide { display: inline-block; vertical-align: middle; flex-shrink: 0; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+input, textarea, select { font-family: inherit; font-size: inherit; }
+
+/* =============================================================================
+   Layout - conteneur centré, mobile-first
+   ============================================================================= */
+.app-container {
+  max-width: var(--form-width);
+  margin: 0 auto;
+  padding: 0 var(--s4);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================================================
+   Transition entre écrans - slide + fade (§3)
+   ============================================================================= */
+.screen-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  transition: opacity var(--ease), transform var(--ease);
+  will-change: opacity, transform;
+}
+.screen-wrapper.is-hidden {
+  opacity: 0;
+  transform: translateX(14px);
+  pointer-events: none;
+}
+
+/* =============================================================================
+   Header : sélecteur de langue
+   ============================================================================= */
+.app-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: var(--s4) 0;
+  min-height: 52px;
+}
+
+/* =============================================================================
+   Sélecteur de langue
+   ============================================================================= */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-sm);
+}
+.lang-switcher__sep { color: var(--border); }
+.lang-switcher__btn {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--ease), background var(--ease);
+}
+.lang-switcher__btn:hover  { color: var(--accent); }
+.lang-switcher__btn.active {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* =============================================================================
+   Barre de progression (steps 1–6, §4)
+   ============================================================================= */
+.progress-wrapper {
+  padding: var(--s2) 0 var(--s6);
+}
+.progress-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: var(--s2);
+}
+.progress-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+  transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =============================================================================
+   Titres d'étape
+   ============================================================================= */
+.step-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.25;
+  color: var(--text-primary);
+  margin-bottom: var(--s2);
+}
+.step-subtitle {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--s8);
+  line-height: 1.6;
+}
+@media (min-width: 480px) {
+  .step-title { font-size: var(--text-3xl); }
+}
+
+/* =============================================================================
+   Boutons de navigation (§5.8)
+   ============================================================================= */
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: var(--s8) 0 var(--s12);
+  margin-top: auto;
+}
+.nav-buttons--no-back { justify-content: flex-end; }
+
+.btn-back {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding: var(--s2) var(--s3);
+  border-radius: var(--radius-sm);
+  transition: color var(--ease);
+  flex-shrink: 0;
+}
+.btn-back:hover { color: var(--text-primary); }
+
+.btn-continue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s3) var(--s8);
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 600;
+  border-radius: var(--radius-full);
+  min-width: 160px;
+  min-height: 48px;
+  transition: background var(--ease), transform 0.15s ease, opacity var(--ease), box-shadow var(--ease);
+  flex-shrink: 0;
+}
+.btn-continue:hover:not(:disabled) {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31, 107, 69, 0.32);
+}
+.btn-continue:active:not(:disabled) { transform: translateY(0) scale(0.97); box-shadow: none; }
+.btn-continue:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* =============================================================================
+   Écran step (wrapper commun)
+   ============================================================================= */
+.step-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Placeholder temporaire tant que les champs ne sont pas implémentés */
+.step-placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--s8);
+  margin-bottom: var(--s8);
+  color: var(--text-disabled);
+  font-size: var(--text-sm);
+  text-align: center;
+  min-height: 180px;
+  gap: var(--s2);
+}
+.step-placeholder strong {
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+}
+
+/* =============================================================================
+   Champs de formulaire - communs à toutes les étapes
+   ============================================================================= */
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin-bottom: var(--s2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-bottom: var(--s6);
+}
+
+.field__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.field__input,
+.field__select {
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  min-height: 52px;
+  transition: border-color var(--ease), box-shadow var(--ease);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.field__input::placeholder { color: var(--text-disabled); }
+
+.field__input:focus,
+.field__select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(31, 107, 69, 0.14), 0 4px 12px rgba(0,0,0,0.07);
+}
+
+.field__input--error {
+  border-color: var(--error);
+  background: var(--error-light);
+}
+
+.field__select-wrap {
+  position: relative;
+}
+
+.field__select-wrap::after {
+  content: '';
+  position: absolute;
+  right: var(--s4);
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--text-secondary);
+  pointer-events: none;
+}
+
+.field__select-wrap .field__select {
+  padding-right: var(--s10);
+  cursor: pointer;
+}
+
+.field__error {
+  font-size: var(--text-xs);
+  color: var(--error);
+}
+
+/* Champ conditionnel "Autre" - renfoncement accentué */
+.field--conditional {
+  padding-left: var(--s4);
+  border-left: 2px solid var(--accent-muted);
+}
+
+/* =============================================================================
+   Chips - tap controls communs (objectif, pages, action, ambiance…)
+   ============================================================================= */
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.chip-row {
+  display: flex;
+  gap: var(--s2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  padding: var(--s2) var(--s4);
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-height: 44px;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: border-color var(--ease), background var(--ease), color var(--ease), transform 0.1s ease;
+}
+
+.chip:hover  { border-color: var(--accent-muted); }
+.chip:active { transform: scale(0.97); }
+
+.chip--active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* Chips à largeur égale - palier pages */
+.chip--equal { flex: 1; }
+
+/* =============================================================================
+   Cases à cocher stylisées - options étape 2
+   ============================================================================= */
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.check-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  min-height: 52px;
+  user-select: none;
+  transition: border-color var(--ease), background var(--ease), transform 0.1s ease;
+}
+
+.check-item:hover { border-color: var(--accent-muted); }
+
+.check-item--active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* Visuellement caché mais présent dans l'arbre a11y */
+.check-item__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.check-item__box {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  color: transparent;
+  transition: border-color var(--ease), background var(--ease), color var(--ease);
+}
+
+.check-item--active .check-item__box {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.check-item__label {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* =============================================================================
+   Bande "Toujours inclus" - non cliquable, ✓ ambre (§5.2)
+   ============================================================================= */
+.pages-incluses-notice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-hover);
+  background: var(--accent-light);
+  border: 1px solid var(--accent-muted);
+  border-radius: var(--radius-md);
+  padding: var(--s3) var(--s4);
+}
+
+.inclus-band {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.inclus-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--amber);
+  background: #FFFBF0;
+  border: 1px solid #F6D080;
+  border-radius: var(--radius-sm);
+  padding: 5px var(--s3);
+  white-space: nowrap;
+}
+
+/* =============================================================================
+   Estimation en direct - §5.2, §6.4
+   Haut de fourchette accentué visuellement - c'est l'ancre (§6.4)
+   ============================================================================= */
+@keyframes est-pop {
+  from { opacity: 0.55; transform: scale(0.93); }
+  to   { opacity: 1;    transform: scale(1);    }
+}
+
+.step2-sticky-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--bg);
+  padding-top: var(--s3);
+  padding-bottom: env(safe-area-inset-bottom, var(--s4));
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.07);
+  border-top: 1px solid var(--border);
+  margin-left: calc(var(--s4) * -1);
+  margin-right: calc(var(--s4) * -1);
+  padding-left: var(--s4);
+  padding-right: var(--s4);
+}
+
+.est-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--accent-muted);
+  border-radius: var(--radius-lg);
+  padding: var(--s5) var(--s6);
+  margin-bottom: var(--s3);
+  box-shadow: var(--shadow-sm);
+}
+
+.est-block__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.est-block__range {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: est-pop 0.22s ease;
+}
+
+.est-block__min {
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+}
+
+.est-block__sep {
+  font-size: var(--text-base);
+  color: var(--text-disabled);
+}
+
+.est-block__max {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--accent);
+  line-height: 1;
+}
+
+.est-block__mention {
+  font-size: var(--text-xs);
+  color: var(--text-disabled);
+}
+
+/* =============================================================================
+   Sections - étape 2
+   ============================================================================= */
+.s2-section {
+  margin-bottom: var(--s6);
+}
+
+.s2-section__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--s2);
+}
+
+.s2-section--error .s2-section__label {
+  color: var(--error, #DC2626);
+}
+
+.s2-section__error-msg {
+  font-size: var(--text-xs);
+  color: var(--error, #DC2626);
+  margin-top: var(--s2);
+}
+
+.s2-section__sublabel {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-bottom: var(--s3);
+  line-height: 1.55;
+}
+
+/* =============================================================================
+   Écran Accueil
+   ============================================================================= */
+.accueil-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s6);
+  padding-bottom: var(--s12);
+  gap: var(--s6);
+  text-align: center;
+}
+
+.accueil-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+  color: var(--text-primary);
+  text-align: center;
+}
+@media (min-width: 480px) {
+  .accueil-title { font-size: 2.75rem; }
+}
+
+.accueil-subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.accueil-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  background: var(--accent-light);
+  border-radius: var(--radius-lg);
+  padding: var(--s4) var(--s5);
+  font-size: var(--text-sm);
+  color: var(--accent-hover);
+  line-height: 1.6;
+  border-top: 3px solid var(--accent);
+}
+
+.accueil-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  justify-content: center;
+}
+.accueil-badge {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-hover);
+  background: var(--accent-light);
+  padding: 4px var(--s3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-muted);
+}
+
+.accueil-cta .btn-continue {
+  width: 100%;
+  font-size: var(--text-lg);
+  padding: var(--s4) var(--s8);
+  min-height: 56px;
+}
+
+.accueil-preuves {
+  padding-top: var(--s6);
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+.accueil-preuves__label {
+  font-size: var(--text-xs);
+  color: var(--text-disabled);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: var(--s3);
+}
+.accueil-preuves__logos {
+  display: flex;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Mini-preuves chiffrées - signaux de confiance */
+.accueil-preuve-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.accueil-preuve-item__valeur {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--accent);
+  line-height: 1.1;
+}
+.accueil-preuve-item__label {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* =============================================================================
+   Écran Résultat
+   ============================================================================= */
+.resultat-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--s6);
+  padding-bottom: var(--s12);
+  gap: var(--s6);
+}
+
+.resultat-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.3;
+}
+@media (min-width: 480px) {
+  .resultat-title { font-size: var(--text-3xl); }
+}
+
+/* Carte fourchette - ancrage principal */
+.resultat-fourchette {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: var(--s8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+.resultat-fourchette__label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.resultat-fourchette__range {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.resultat-fourchette__min {
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+}
+.resultat-fourchette__sep {
+  font-size: var(--text-xl);
+  color: var(--border);
+}
+/* Le haut de fourchette est l'ancre - accentué visuellement (§6.4) */
+.resultat-fourchette__max {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.resultat-fourchette__currency {
+  font-size: var(--text-xl);
+  color: var(--accent);
+  font-weight: 600;
+}
+.resultat-fourchette__mention {
+  font-size: var(--text-xs);
+  color: var(--text-disabled);
+}
+.resultat-fourchette__type {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  padding: 4px var(--s3);
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border);
+}
+
+.resultat-confirmation {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--text-sm);
+  color: var(--accent-hover);
+  background: var(--accent-light);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius-md);
+  line-height: 1.55;
+}
+
+.resultat-promesse {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+.resultat-promesse strong { color: var(--text-primary); }
+
+.resultat-frais {
+  font-size: var(--text-xs);
+  color: var(--text-disabled);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+  line-height: 1.7;
+}
+.resultat-frais strong {
+  color: var(--text-secondary);
+  display: block;
+  margin-bottom: var(--s1);
+  font-size: var(--text-sm);
+}
+
+/* =============================================================================
+   Récap options + pages - §5.7
+   ============================================================================= */
+.resultat-recap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.resultat-recap__titre {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.resultat-recap__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+}
+
+.resultat-recap__item {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  padding-left: var(--s5);
+  position: relative;
+  line-height: 1.5;
+}
+
+.resultat-recap__item::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* L'item pages a une icône différente - ce n'est pas une option cochée */
+.resultat-recap__item--pages::before {
+  content: '📄';
+  font-style: normal;
+  font-weight: normal;
+  font-size: var(--text-xs);
+  top: 2px;
+}
+
+/* =============================================================================
+   Animation d'entrée en cascade - révélation soignée (§5.7)
+   ============================================================================= */
+@keyframes resultat-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.resultat-screen > * {
+  animation: resultat-reveal 0.4s ease both;
+}
+
+.resultat-screen > *:nth-child(1) { animation-delay: 0.00s; } /* titre */
+.resultat-screen > *:nth-child(2) { animation-delay: 0.08s; } /* fourchette */
+.resultat-screen > *:nth-child(3) { animation-delay: 0.22s; } /* recap ou confirmation */
+.resultat-screen > *:nth-child(4) { animation-delay: 0.34s; }
+.resultat-screen > *:nth-child(5) { animation-delay: 0.44s; }
+.resultat-screen > *:nth-child(6) { animation-delay: 0.52s; }
+
+/* =============================================================================
+   Textarea - extension du style field__input (étapes 3, 4…)
+   ============================================================================= */
+textarea.field__input {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.6;
+  padding-top: var(--s3);
+}
+
+/* =============================================================================
+   Décoration de label - badge "Optionnel" + hint vert (étapes 3, 4, 6)
+   ============================================================================= */
+.field__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.field__badge {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  padding: 2px var(--s2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Texte d'aide incitateur - vert, non bloquant */
+.field__hint {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* =============================================================================
+   Section générique - réutilisée dans les étapes 3, 4, 5, 6
+   ============================================================================= */
+.step-section {
+  margin-bottom: var(--s6);
+}
+
+.step-section__label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--s2);
+}
+
+.step-section--error .step-section__label {
+  color: var(--error, #DC2626);
+}
+
+.step-section__error-msg {
+  font-size: var(--text-xs);
+  color: var(--error, #DC2626);
+  margin-top: var(--s2);
+}
+
+/* =============================================================================
+   Cartes d'ambiance - étape 4 (seul écran où le scroll vertical est accepté)
+   ============================================================================= */
+.ambiance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.ambiance-card {
+  display: flex;
+  flex-direction: column;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  background: var(--surface);
+  text-align: left;
+  transition: border-color var(--ease), box-shadow var(--ease), transform 0.15s ease;
+}
+
+.ambiance-card:hover  { border-color: var(--accent-muted); }
+.ambiance-card:active { transform: scale(0.98); }
+
+.ambiance-card--active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.ambiance-card__preview {
+  height: 68px;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.ambiance-card__info {
+  padding: var(--s2) var(--s3) var(--s3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ambiance-card__label {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.ambiance-card__desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* =============================================================================
+   WhatsApp lock - mention confidentialité directement sous le champ (§5.6)
+   ============================================================================= */
+.wa-lock {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--text-xs);
+  color: var(--accent);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* =============================================================================
+   Consentement - case obligatoire et bloquante (§5.6)
+   ============================================================================= */
+.consent-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  cursor: pointer;
+  margin-top: var(--s4);
+  user-select: none;
+}
+
+.consent-label--error .consent-box {
+  border-color: var(--error);
+}
+
+/* Visuellement caché, accessible */
+.consent-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.consent-box {
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: transparent;
+  transition: border-color var(--ease), background var(--ease), color var(--ease);
+  flex-shrink: 0;
+}
+
+.consent-box--checked {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.consent-text {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.consent-error {
+  display: block;
+  margin-top: var(--s2);
+  margin-left: calc(22px + var(--s3));
+}
+
+/* =============================================================================
+   Animations - micro-interactions & reveals
+   ============================================================================= */
+
+/* --- Keyframes --- */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Spring overshoot - sélection chips, cases, cartes */
+@keyframes pop-spring {
+  0%   { transform: scale(1); }
+  45%  { transform: scale(1.07); }
+  70%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+/* Checkmark qui apparaît avec rebond */
+@keyframes check-in {
+  from { transform: scale(0) rotate(-15deg); opacity: 0; }
+  60%  { transform: scale(1.2) rotate(4deg);  opacity: 1; }
+  to   { transform: scale(1)   rotate(0deg);  opacity: 1; }
+}
+
+/* Champ conditionnel - glisse depuis le haut */
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Erreur de validation - secousse horizontale */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18%       { transform: translateX(-5px); }
+  36%       { transform: translateX(5px); }
+  54%       { transform: translateX(-4px); }
+  72%       { transform: translateX(4px); }
+  88%       { transform: translateX(-2px); }
+}
+
+/* --- Cascade d'entrée - chaque écran d'étape --- */
+
+.step-screen > * {
+  animation: fade-up 0.32s ease both;
+}
+.step-screen > *:nth-child(1) { animation-delay: 0.00s; }
+.step-screen > *:nth-child(2) { animation-delay: 0.05s; }
+.step-screen > *:nth-child(3) { animation-delay: 0.10s; }
+.step-screen > *:nth-child(4) { animation-delay: 0.15s; }
+.step-screen > *:nth-child(5) { animation-delay: 0.19s; }
+.step-screen > *:nth-child(6) { animation-delay: 0.23s; }
+.step-screen > *:nth-child(7) { animation-delay: 0.26s; }
+.step-screen > *:nth-child(8) { animation-delay: 0.29s; }
+
+/* --- Cascade d'entrée - accueil --- */
+
+.accueil-screen > * {
+  animation: fade-up 0.4s ease both;
+}
+.accueil-screen > *:nth-child(1) { animation-delay: 0.00s; }
+.accueil-screen > *:nth-child(2) { animation-delay: 0.07s; }
+.accueil-screen > *:nth-child(3) { animation-delay: 0.14s; }
+.accueil-screen > *:nth-child(4) { animation-delay: 0.21s; }
+.accueil-screen > *:nth-child(5) { animation-delay: 0.28s; }
+
+/* --- Sélection chips --- */
+
+.chip--active {
+  animation: pop-spring 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Sélection check-items --- */
+
+.check-item--active {
+  animation: pop-spring 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Checkmark qui entre avec rebond */
+.check-item--active .check-item__box svg,
+.consent-box--checked svg {
+  animation: check-in 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* --- Sélection cartes d'ambiance --- */
+
+.ambiance-card--active {
+  animation: pop-spring 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Champ conditionnel - apparition glissée --- */
+
+.field--conditional {
+  animation: slide-down 0.22s ease both;
+}
+
+/* --- Erreur de validation - secousse --- */
+
+.field__input--error {
+  animation: shake 0.38s ease;
+}

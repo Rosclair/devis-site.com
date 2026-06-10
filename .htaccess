@@ -1,0 +1,74 @@
+# =============================================================================
+# devis_sites.com — .htaccess racine
+# Rôles : redirection HTTPS, routage SPA React, pages d'erreur, sécurité.
+# =============================================================================
+
+# ── HTTPS obligatoire ─────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirige tout trafic HTTP → HTTPS (sauf si déjà HTTPS ou Cloudflare)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ── Routage SPA React (React Router) ─────────────────────────────────────────
+# Toute URL qui ne correspond pas à un fichier/dossier réel est renvoyée vers
+# index.html — React Router prend la suite côté client.
+# Les dossiers /api et /admin sont exclus : Apache les gère directement.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteCond %{REQUEST_URI} !^/admin/
+
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+# ── Pages d'erreur personnalisées ─────────────────────────────────────────────
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+ErrorDocument 403 /404.html
+
+# ── Protection des fichiers sensibles ─────────────────────────────────────────
+<FilesMatch "^\.env(\.example)?$">
+    Require all denied
+</FilesMatch>
+
+# Bloque l'accès direct aux fichiers de configuration/helpers PHP à la racine
+<FilesMatch "\.(sql|md|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# ── En-têtes de sécurité HTTP ─────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    # Interdit l'intégration dans une iframe (clickjacking)
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Interdit le sniffing MIME
+    Header always set X-Content-Type-Options "nosniff"
+    # Politique de référent
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Désactive le microphone et la géolocalisation
+    Header always set Permissions-Policy "geolocation=(), microphone=()"
+</IfModule>
+
+# ── Cache navigateur sur les assets Vite (hash dans le nom de fichier) ────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    # HTML : jamais mis en cache (SPA entry point)
+    ExpiresByType text/html                  "access plus 0 seconds"
+    # Assets avec hash Vite : cache long navigateur (1 an)
+    ExpiresByType application/javascript     "access plus 1 year"
+    ExpiresByType text/css                   "access plus 1 year"
+    ExpiresByType image/svg+xml              "access plus 1 year"
+    ExpiresByType image/png                  "access plus 1 year"
+    ExpiresByType image/webp                 "access plus 1 year"
+    ExpiresByType font/woff2                 "access plus 1 year"
+</IfModule>
+
+# ── Désactivation du listing des répertoires ──────────────────────────────────
+Options -Indexes
