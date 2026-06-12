@@ -48,7 +48,7 @@ const ALLOWED = [
     // Étape 3
     'services_phares', 'differenciation', 'action_prioritaire',
     // Étape 4
-    'style_choisi', 'couleurs', 'urls_reference', 'logo',
+    'style_choisi', 'couleurs', 'urls_reference',
     // Étape 5
     'avancement_contenu', 'budget', 'echeance',
     // Langue (propagée depuis l'accueil)

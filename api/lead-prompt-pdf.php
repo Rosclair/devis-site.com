@@ -452,10 +452,12 @@ $nomEntreprise = $lead['nom_entreprise'] ?: 'Projet web';
           <span class="ps-val empty">Aucune option supplémentaire cochée (socle uniquement)</span>
         </div>
       <?php endif; ?>
+      <?php if (($lead['type_site'] ?? '') !== 'complet'): ?>
       <div class="ps-line" style="margin-top:4px">
         <span class="ps-key">Nombre de pages</span>
         <span class="ps-val important"><?= val($palierAff, $palierPages) ?></span>
       </div>
+      <?php endif; ?>
       <div class="ps-line" style="margin-top:8px">
         <span class="ps-key">Toujours inclus (socle)</span>
         <span class="ps-val">
@@ -557,7 +559,9 @@ $nomEntreprise = $lead['nom_entreprise'] ?: 'Projet web';
 <?php endforeach; else: ?>
 <?= "- Socle uniquement (aucune option supplémentaire)\n" ?>
 <?php endif; ?>
+<?php if (($lead['type_site'] ?? '') !== 'complet'): ?>
 <?= "- Nombre de pages : " . ($palierAff ?: $palierPages) . "\n" ?>
+<?php endif; ?>
 <?= "- Toujours inclus dans le socle : " . implode(', ', $baseInclus) . "\n\n" ?>
 <?= "CONTENU À METTRE EN AVANT\n" ?>
 <?php if ($servicesVide): ?>

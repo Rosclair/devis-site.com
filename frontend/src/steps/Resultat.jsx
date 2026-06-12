@@ -69,7 +69,7 @@ export default function Resultat({ t, data, langue }) {
       <div className="resultat-recap">
         <p className="resultat-recap__titre">{r.recap_titre}</p>
         <ul className="resultat-recap__list">
-          {palierLabel && (
+          {palierLabel && typeSite !== 'complet' && (
             <li className="resultat-recap__item resultat-recap__item--pages">
               {palierLabel}
             </li>

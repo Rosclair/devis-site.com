@@ -632,8 +632,8 @@ if ($check['min'] !== $totalMin || $check['max'] !== $totalMax) {
   <div class="recurrents">
     <h4>Frais récurrents annuels (non inclus dans ce devis)</h4>
     <ul>
-      <li><strong>Nom de domaine :</strong> 7 000 – 12 000 FCFA / an</li>
-      <li><strong>Hébergement web :</strong> 20 000 – 60 000 FCFA / an</li>
+      <li><strong>Nom de domaine :</strong> 12 000 – 17 000 FCFA / an</li>
+      <li><strong>Hébergement web :</strong> 30 000 – 60 000 FCFA / an</li>
     </ul>
   </div>
 

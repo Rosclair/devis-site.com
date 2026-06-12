@@ -5,12 +5,6 @@
 -- Encodage  : utf8mb4 (support émojis et caractères spéciaux)
 -- =============================================================================
 
-CREATE DATABASE IF NOT EXISTS devis_sites
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE devis_sites;
-
 -- =============================================================================
 -- TABLE : leads
 -- Chaque ligne = un prospect ayant démarré le formulaire.
@@ -99,10 +93,6 @@ CREATE TABLE IF NOT EXISTS leads (
     COMMENT 'Couleurs préférées / charte (optionnel)',
   urls_reference        TEXT             NULL DEFAULT NULL
     COMMENT 'URL(s) de sites appréciés (optionnel, peut en contenir plusieurs)',
-  logo                  ENUM('oui','non') NULL DEFAULT NULL
-    COMMENT 'Chip : le prospect dispose-t-il d''un logo ?',
-
-
   -- -------------------------------------------------------------------------
   -- Étape 5 - Le cadre (§5.5)
   -- -------------------------------------------------------------------------

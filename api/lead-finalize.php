@@ -138,6 +138,34 @@ try {
         exit;
     }
 
+    // --- Notification email ---
+    $leadId   = (int)$lead['id'];
+    $adminUrl = rtrim($_ENV['APP_URL'] ?? '', '/') . '/admin/lead.php?id=' . $leadId;
+    $to       = 'rostandngagoum@gmail.com';
+    $from     = 'notification@devis-site.6myworker.com';
+    $subject  = '=?UTF-8?B?' . base64_encode("Nouveau lead #$leadId — $prenomNom") . '?=';
+
+    $momentLabels = ['matin' => 'Matin', 'apres_midi' => 'Après-midi', 'soir' => 'Soir'];
+    $body = "Nouveau lead reçu sur devis-sites.com\r\n\r\n"
+          . "Nom      : $prenomNom\r\n"
+          . "WhatsApp : $whatsapp\r\n"
+          . "Email    : " . ($email !== '' ? $email : '-') . "\r\n"
+          . "Moment   : " . ($momentLabels[$meilleurMoment] ?? '-') . "\r\n"
+          . "Ancrage  : " . number_format($ancrage['min'], 0, '.', ' ')
+          .             ' – ' . number_format($ancrage['max'], 0, '.', ' ') . " FCFA\r\n"
+          . "Type     : $typeSite\r\n"
+          . "Langue   : " . strtoupper($langue) . "\r\n\r\n"
+          . "Accéder au lead dans l'admin :\r\n$adminUrl\r\n";
+
+    $headers = implode("\r\n", [
+        "From: Devis Sites <$from>",
+        "Reply-To: $from",
+        "Content-Type: text/plain; charset=UTF-8",
+        "X-Mailer: PHP/" . PHP_VERSION,
+    ]);
+
+    @mail($to, $subject, $body, $headers);
+
     // Réponse : la fourchette + type retournés au frontend pour la page résultat
     echo json_encode([
         'ok'          => true,
